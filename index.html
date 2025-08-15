@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Multi-Page Links</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+    nav {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+    }
+    nav a {
+        text-decoration: none;
+        padding: 10px 15px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 6px;
+        color: white;
+        transition: background 0.3s ease;
+    }
+    nav a:hover {
+        background: rgba(255,255,255,0.3);
+    }
+    .page {
+        max-width: 800px;
+        padding: 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        display: none;
+    }
+    .page.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#links">Links</a>
+</nav>
+
+<div id="home" class="page active">
+    <h1>Welcome</h1>
+    <p>This is the home page. Click the links above to switch sections.</p>
+</div>
+
+<div id="about" class="page">
+    <h1>About</h1>
+    <p>This is the about page with smooth animations between sections.</p>
+</div>
+
+<div id="links" class="page">
+    <h1>Useful Links</h1>
+    <ul>
+        <li><a href="https://example.com" target="_blank">Example</a></li>
+        <li><a href="https://github.com" target="_blank">GitHub</a></li>
+    </ul>
+</div>
+
+<script>
+    const pages = document.querySelectorAll('.page');
+    const showPage = (id) => {
+        pages.forEach(page => {
+            page.classList.remove('active');
+            if (page.id === id) {
+                page.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('hashchange', () => {
+        const id = location.hash.replace('#', '') || 'home';
+        showPage(id);
+    });
+    // Show correct page on load
+    window.addEventListener('load', () => {
+        const id = location.hash.replace('#', '') || 'home';
+        showPage(id);
+    });
+</script>
+
+</body>
+</html>
